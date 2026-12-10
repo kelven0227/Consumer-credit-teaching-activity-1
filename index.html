@@ -1039,26 +1039,28 @@
     }
 
     async function initStorage() {
+      const firebaseConfig = {
+        apiKey: "AIzaSyB0IPS00eoXzuuUkSyTPZi0DGhi3WYh-qA",
+        authDomain: "consumercredit1.firebaseapp.com",
+        projectId: "consumercredit1",
+        storageBucket: "consumercredit1.firebasestorage.app",
+        messagingSenderId: "218389417717",
+        appId: "1:218389417717:web:b0a2655ea7e5d81814bfbc"
+      };
+
       try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
 
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-          currentUser = auth.currentUser;
+        await signInAnonymously(auth);
+        currentUser = auth.currentUser;
 
-          if (currentUser) {
-            useFirestore = true;
-            updateSyncBadge('live', 'Live Sync');
-            subscribeToSessions();
-            return;
-          }
+        if (currentUser) {
+          useFirestore = true;
+          updateSyncBadge('live', 'Live Sync');
+          subscribeToSessions();
+          return;
         }
       } catch (err) {
         console.warn('Firebase unavailable, using local session mode:', err);
