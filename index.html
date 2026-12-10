@@ -1030,15 +1030,19 @@
     const syncDot = document.getElementById('sync-dot');
     const syncText = document.getElementById('sync-text');
 
-    function updateSyncBadge(mode, label) {
+function updateSyncBadge(mode, label) {
       syncText.textContent = label;
       syncDot.className = 'w-2 h-2 rounded-full ' + (
         mode === 'live' ? 'bg-emerald-500' :
+        mode === 'error' ? 'bg-rose-500' :
         mode === 'local' ? 'bg-indigo-500' : 'bg-amber-400 animate-pulse'
       );
     }
 
     async function initStorage() {
+      // Render group cards immediately so students never see an empty grid
+      renderGroupSelectionCards();
+
       const firebaseConfig = {
         apiKey: "AIzaSyB0IPS00eoXzuuUkSyTPZi0DGhi3WYh-qA",
         authDomain: "consumercredit1.firebaseapp.com",
@@ -1058,7 +1062,6 @@
 
         if (currentUser) {
           useFirestore = true;
-          updateSyncBadge('live', 'Live Sync');
           subscribeToSessions();
           return;
         }
@@ -1084,6 +1087,7 @@
       onSnapshot(
         getSessionsCollectionRef(),
         (snapshot) => {
+          updateSyncBadge('live', 'Live Sync');
           const list = [];
           snapshot.forEach((docSnap) => {
             list.push({ id: docSnap.id, ...docSnap.data() });
@@ -1094,7 +1098,8 @@
         },
         (error) => {
           console.error('Firestore onSnapshot error:', error);
-          showToast('Live sync connection interrupted.', 'error');
+          updateSyncBadge('error', 'Firestore Blocked');
+          showToast('Database access blocked — check Firestore Rules.', 'error');
         }
       );
     }
