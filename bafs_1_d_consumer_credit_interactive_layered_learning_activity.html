@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAFS 1(d) Consumer Credit — Interactive Layered Group Activity</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideIn 0.26s ease-out forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">BAFS 1(d) Consumer Credit</h1>
+          <p class="text-xs text-slate-500 font-medium">Layered Group Competition Activity (6 Groups • Max 4/Group)</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Sync Status -->
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <div id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-text">Connecting...</span>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist">
+          <button
+            id="tab-student"
+            type="button"
+            class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm"
+          >
+            Student Activity
+          </button>
+          <button
+            id="tab-teacher"
+            type="button"
+            class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 inline-flex items-center gap-1.5"
+          >
+            <svg id="tab-lock-icon" class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <span>Teacher Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== INLINE TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STUDENT ACTIVITY INTERFACE                        -->
+    <!-- ========================================================= -->
+    <section id="view-student" class="max-w-3xl mx-auto">
+
+      <!-- 1A. STUDENT SIGN-IN & GROUP SELECTION SCREEN -->
+      <div id="student-signin" class="animate-fade-slide">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- Hero Banner -->
+          <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 px-6 py-7 text-white">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold tracking-wide uppercase mb-2">
+              HKDSE BAFS • Compulsory Part 1(d)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Consumer Credit Group Challenge</h2>
+            <p class="mt-2 text-indigo-100 text-sm sm:text-base max-w-xl">
+              Join a group (max 4 members) and compete for the highest group accuracy! Master Credit Cards, Bank Overdrafts, and Personal Instalment Loans.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Two-Layer Overview Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">Level 1</span>
+                  <h3 class="font-bold text-indigo-950 text-sm">Core Foundation (Q1–Q8)</h3>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Identify Credit Cards, Overdrafts, Lines of Credit, and Instalment Loans, their revolving/non-revolving nature, and key advantages &amp; disadvantages.
+                </p>
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">Level 2</span>
+                  <h3 class="font-bold text-amber-950 text-sm">Bonus Challenge (Q9–Q12)</h3>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Compare differences between consumer credit types—revolving vs. non-revolving, debt trap risks, and selecting suitable credit in real scenarios.
+                </p>
+              </div>
+            </div>
+
+            <!-- Sign-In Form -->
+            <form id="signin-form" class="space-y-5 pt-2 border-t border-slate-100">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    Student Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="input-student-name"
+                    type="text"
+                    required
+                    placeholder="e.g., Chan Tai Man"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                  />
+                </div>
+                <div>
+                  <label for="input-student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    Class &amp; Class No. <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="input-student-class"
+                    type="text"
+                    required
+                    placeholder="e.g., 4A - 12"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                  />
+                </div>
+              </div>
+
+              <!-- 6 Interactive Group Cards (Max 4 Members Each) -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-sm font-semibold text-slate-700">
+                    Choose Your Group (Groups 1–6) <span class="text-rose-500">*</span>
+                  </label>
+                  <span class="text-xs font-medium text-slate-500">Maximum 4 members per group</span>
+                </div>
+                <div id="group-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <!-- Populated dynamically by renderGroupSelectionCards() -->
+                </div>
+              </div>
+
+              <div id="signin-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-sm text-rose-700 font-medium"></div>
+
+              <button
+                type="submit"
+                id="btn-start-activity"
+                class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-base shadow-sm hover:shadow transition flex items-center justify-center gap-2"
+              >
+                <span>Join Group &amp; Start Activity</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. SEQUENTIAL QUESTION FLOW -->
+      <div id="student-quiz" class="hidden space-y-5">
+        <!-- Top Progress & Stats Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="quiz-q-counter" class="text-sm font-bold text-slate-800">Question 1 of 12</span>
+              <span id="quiz-tier-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+                Level 1: Core
+              </span>
+              <span id="quiz-group-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                Group 1
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+              <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                Score: <span id="quiz-live-score">0</span>
+              </span>
+              <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="quiz-timer">00:00</span>
+              </span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 8%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 animate-fade-slide">
+          <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6"></h3>
+
+          <div id="options-container" class="space-y-3"></div>
+
+          <!-- Submit Answer Button -->
+          <div id="submit-action-wrap" class="mt-6 flex justify-end">
+            <button
+              id="btn-submit-answer"
+              type="button"
+              disabled
+              class="w-full sm:w-auto px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base transition shadow-sm"
+            >
+              Submit Answer
+            </button>
+          </div>
+
+          <!-- Immediate Feedback & Post-Submit Controls -->
+          <div id="feedback-section" class="hidden mt-6 space-y-4 animate-fade-slide">
+            <div id="feedback-banner" class="rounded-xl p-4 border flex items-start gap-3">
+              <div id="feedback-icon" class="shrink-0 mt-0.5"></div>
+              <div>
+                <h4 id="feedback-title" class="font-bold text-base"></h4>
+                <p id="feedback-subtitle" class="text-sm mt-0.5"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+              <button
+                id="btn-need-explanation"
+                type="button"
+                class="px-5 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <span>Need Explanation?</span>
+              </button>
+
+              <button
+                id="btn-next-question"
+                type="button"
+                class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <span id="btn-next-label">Next Question →</span>
+              </button>
+            </div>
+
+            <!-- On-Demand Explanation Box -->
+            <div id="explanation-box" class="hidden rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 p-5 sm:p-6 space-y-4 animate-fade-slide">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-indigo-800 font-bold text-sm uppercase tracking-wide">
+                  <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>HKDSE BAFS Concept Explanation</span>
+                </div>
+                <span class="text-xs font-medium text-indigo-600 bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">
+                  Recorded
+                </span>
+              </div>
+
+              <p id="explanation-body" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+
+              <div class="rounded-xl bg-white border border-indigo-200 p-3.5 flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0 mt-0.5">
+                  Key Takeaway
+                </span>
+                <p id="explanation-takeaway" class="text-xs sm:text-sm font-medium text-slate-800"></p>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button
+                  id="btn-next-from-explanation"
+                  type="button"
+                  class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm"
+                >
+                  Got it! Next Question →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. LEVEL 1 CHECKPOINT SCREEN (AFTER Q8) -->
+      <div id="student-checkpoint" class="hidden animate-fade-slide">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden text-center">
+          <div class="bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-8 text-white">
+            <div class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center mb-3">
+              <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Level 1 Core Foundation Completed!</h2>
+            <p class="mt-1 text-emerald-50 text-sm sm:text-base">
+              Great job mastering Credit Cards, Overdrafts, Lines of Credit, and Instalment Loans.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Core Score</span>
+                <div id="checkpoint-core-score" class="text-3xl font-extrabold text-indigo-700 mt-1">0 / 8</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                <span id="checkpoint-group-label" class="text-xs font-bold uppercase tracking-wider text-amber-700">Group 1 Live Accuracy</span>
+                <div id="checkpoint-group-acc" class="text-3xl font-extrabold text-amber-900 mt-1">0%</div>
+              </div>
+            </div>
+
+            <div class="max-w-lg mx-auto text-sm text-slate-600">
+              Want to boost your group's accuracy and challenge yourself? Take the <strong>Level 2: Bonus Challenge (Q9–Q12)</strong> on credit differences and suitability!
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button
+                id="btn-start-bonus"
+                type="button"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2"
+              >
+                <span>Proceed to Level 2: Bonus Challenge (Q9–Q12)</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button
+                id="btn-finish-core-only"
+                type="button"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base transition"
+              >
+                Finish Activity (Core Only)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D. FINAL SUMMARY SCREEN -->
+      <div id="student-summary" class="hidden space-y-6 animate-fade-slide">
+        <!-- Score & Group Standing Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 px-6 py-6 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Activity Completed</span>
+              <h2 id="summary-student-heading" class="text-2xl font-extrabold mt-0.5">Well Done!</h2>
+              <p class="text-indigo-100 text-sm mt-1">Your answers have been added to your group's live score.</p>
+            </div>
+            <button
+              id="btn-new-session"
+              type="button"
+              class="self-start sm:self-center px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition border border-white/20"
+            >
+              Start New Student Session
+            </button>
+          </div>
+
+          <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-indigo-50 border border-indigo-100 p-4 text-center">
+              <div class="text-xs font-bold text-indigo-600 uppercase">Level 1 Core</div>
+              <div id="summary-core-score" class="text-2xl font-extrabold text-indigo-950 mt-1">0 / 8</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-100 p-4 text-center">
+              <div class="text-xs font-bold text-amber-700 uppercase">Level 2 Bonus</div>
+              <div id="summary-bonus-score" class="text-2xl font-extrabold text-amber-950 mt-1">Skipped</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Your Accuracy</div>
+              <div id="summary-accuracy" class="text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+            </div>
+            <div class="rounded-xl bg-purple-50 border border-purple-200 p-4 text-center">
+              <div id="summary-group-title" class="text-xs font-bold text-purple-700 uppercase">Group Standing</div>
+              <div id="summary-group-standing" class="text-xl font-extrabold text-purple-950 mt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Revision Comparison Mini-Table (4 Credit Types from Teaching Notes) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-indigo-600"></span>
+            Quick Revision: Comparison of Consumer Credit Types
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold rounded-tl-lg">Feature</th>
+                  <th class="py-2.5 px-3 font-bold">Credit Cards</th>
+                  <th class="py-2.5 px-3 font-bold">Overdrafts</th>
+                  <th class="py-2.5 px-3 font-bold">Personal Loans: Lines of Credit</th>
+                  <th class="py-2.5 px-3 font-bold rounded-tr-lg">Personal Loans: Instalment Loans</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 bg-slate-50/50">Revolving / Non-revolving</td>
+                  <td class="py-2.5 px-3">Revolving (borrow &amp; repay anytime within pre-approved limit)</td>
+                  <td class="py-2.5 px-3">Revolving (borrow &amp; repay anytime within pre-approved limit)</td>
+                  <td class="py-2.5 px-3">Revolving (borrow &amp; repay anytime within pre-approved limit)</td>
+                  <td class="py-2.5 px-3">Non-revolving (repay principal &amp; interest in fixed payments)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 bg-slate-50/50">Repayment Schedule</td>
+                  <td class="py-2.5 px-3">No limitation</td>
+                  <td class="py-2.5 px-3">No limitation</td>
+                  <td class="py-2.5 px-3">No limitation</td>
+                  <td class="py-2.5 px-3 font-medium text-indigo-700">Fixed</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 bg-slate-50/50">Interest Rate</td>
+                  <td class="py-2.5 px-3 text-rose-700 font-medium">Higher</td>
+                  <td class="py-2.5 px-3 text-rose-700 font-medium">Higher</td>
+                  <td class="py-2.5 px-3 text-emerald-700 font-medium">Usually lower than credit cards &amp; overdrafts</td>
+                  <td class="py-2.5 px-3 text-emerald-700 font-medium">Usually lower than credit cards &amp; overdrafts</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 bg-slate-50/50">Advantages</td>
+                  <td class="py-2.5 px-3">Repayment flexibility; convenient for purchases; safe; worldwide acceptance</td>
+                  <td class="py-2.5 px-3">Repayment flexibility; prevents dishonoured cheques; short-term liquidity (even 1 day)</td>
+                  <td class="py-2.5 px-3">Repayment flexibility; convenient for borrowing; usually lower interest</td>
+                  <td class="py-2.5 px-3">Forces borrower to plan for repayment; usually lower interest</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 bg-slate-50/50">Disadvantages</td>
+                  <td class="py-2.5 px-3">High interest rate; risk of abuse (overspending); rejected by certain shops</td>
+                  <td class="py-2.5 px-3">High interest rate; can be a debt trap if used improperly</td>
+                  <td class="py-2.5 px-3">Can be a debt trap if used improperly</td>
+                  <td class="py-2.5 px-3">Lacks repayment flexibility</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Collapsible Review List -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <button
+            id="btn-toggle-review"
+            type="button"
+            class="w-full flex items-center justify-between text-left"
+          >
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-6 rounded-full bg-emerald-500"></span>
+              Review Your Answers &amp; Explanations
+            </h3>
+            <span id="review-toggle-label" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+              Show Details
+            </span>
+          </button>
+          <div id="summary-review-list" class="hidden mt-4 space-y-3"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: TEACHER MONITORING DASHBOARD (UNLOCKED)           -->
+    <!-- ========================================================= -->
+    <section id="view-teacher" class="hidden space-y-6 animate-fade-slide">
+
+      <!-- Top Control Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+          <div class="relative flex-1 max-w-xs">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="teacher-search"
+              type="text"
+              placeholder="Search student name or class..."
+              class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <select
+            id="teacher-group-filter"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="all">All Groups (1–6)</option>
+            <option value="Group 1">Group 1</option>
+            <option value="Group 2">Group 2</option>
+            <option value="Group 3">Group 3</option>
+            <option value="Group 4">Group 4</option>
+            <option value="Group 5">Group 5</option>
+            <option value="Group 6">Group 6</option>
+          </select>
+        </div>
+
+        <!-- Teacher Utility Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-load-demo"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Load Demo Class Data
+          </button>
+          <button
+            id="btn-export-csv"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export CSV
+          </button>
+          <button
+            id="btn-clear-all"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition"
+          >
+            Clear All Records
+          </button>
+          <button
+            id="btn-lock-dashboard"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            Lock Dashboard
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Class KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Students</div>
+          <div id="kpi-total-students" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="kpi-total-meta" class="text-xs text-slate-500 mt-1 font-medium">0 / 24 seats filled</div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Leading Group</div>
+          <div id="kpi-top-group" class="text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">—</div>
+          <div id="kpi-top-group-acc" class="text-xs text-slate-500 mt-1 font-medium">No scores yet</div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Avg. Core (Q1–Q8)</div>
+          <div id="kpi-avg-core" class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-1">—</div>
+          <div id="kpi-avg-core-raw" class="text-xs text-slate-500 mt-1 font-medium">Level 1 Foundation</div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Avg. Bonus (Q9–Q12)</div>
+          <div id="kpi-avg-bonus" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">—</div>
+          <div id="kpi-avg-bonus-raw" class="text-xs text-slate-500 mt-1 font-medium">Level 2 Challenge</div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 col-span-2 lg:col-span-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600">Hardest Question</div>
+          <div id="kpi-hardest-q" class="text-2xl font-extrabold text-rose-950 mt-1">—</div>
+          <div id="kpi-hardest-q-meta" class="text-xs text-slate-500 mt-1 font-medium truncate">No responses yet</div>
+        </div>
+      </div>
+
+      <!-- GROUP COMPETITION LEADERBOARD (GROUPS 1–6) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-gradient-to-r from-indigo-50/70 to-amber-50/50">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              Live Group Competition Leaderboard (Groups 1–6)
+            </h3>
+            <p class="text-xs text-slate-600">Ranked by Group Correct Answer Percentage. Click any group card to filter the Student Progress Table below.</p>
+          </div>
+          <button
+            id="btn-show-all-groups"
+            type="button"
+            class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+          >
+            Show All Groups
+          </button>
+        </div>
+
+        <div id="group-leaderboard-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically by renderGroupLeaderboard() -->
+        </div>
+      </div>
+
+      <!-- LIVE STUDENT PROGRESS TABLE -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Live Student Progress</h3>
+            <p id="table-filter-subtitle" class="text-xs text-slate-500">Showing all students across Groups 1–6.</p>
+          </div>
+          <span id="table-count-badge" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">0 students</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Student &amp; Class</th>
+                <th class="py-3 px-4">Group</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-center">Core (/8)</th>
+                <th class="py-3 px-4 text-center">Bonus (/4)</th>
+                <th class="py-3 px-4 text-center">Accuracy %</th>
+                <th class="py-3 px-4 text-center">Explanations</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-student-tbody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="8" class="py-10 text-center text-slate-400 text-sm">
+                  No student records yet. Click <strong>"Load Demo Class Data"</strong> or have students join a group.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QUESTION-BY-QUESTION ANALYTICS PANEL -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Question-by-Question Analytics (Q1–Q12)</h3>
+            <p class="text-xs text-slate-500">Track class accuracy, option distributions, and explanation clicks per question.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ≥75%</span>
+            <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> 50–74%</span>
+            <span class="inline-flex items-center gap-1 text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> &lt;50%</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3">Level 1: Core Foundation (Q1–Q8)</h4>
+            <div id="analytics-core-list" class="space-y-3"></div>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-3">Level 2: Bonus Challenge (Q9–Q12)</h4>
+            <div id="analytics-bonus-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== TEACHER PASSWORD LOCK MODAL ==================== -->
+  <div id="modal-teacher-lock" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden animate-fade-slide">
+      <div class="bg-slate-900 px-6 py-5 text-white flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold">Teacher Dashboard Access</h3>
+          <p class="text-xs text-slate-300">Enter the teacher password to monitor live group results.</p>
+        </div>
+      </div>
+
+      <form id="teacher-password-form" class="p-6 space-y-4">
+        <div>
+          <label for="input-teacher-password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              id="input-teacher-password"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter password..."
+              class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              id="btn-toggle-pw-visibility"
+              type="button"
+              aria-label="Toggle password visibility"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+            >
+              <svg id="icon-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="icon-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+          <p id="teacher-pw-error" class="hidden mt-2 text-xs font-semibold text-rose-600">
+            Incorrect password. Please try again.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            id="btn-cancel-teacher-lock"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm"
+          >
+            Unlock Dashboard
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT DETAILS MODAL (TEACHER VIEW) ==================== -->
+  <div id="modal-student-details" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-fade-slide">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="modal-detail-name" class="text-lg font-bold text-slate-900">Student Details</h3>
+          <p id="modal-detail-meta" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="btn-close-detail-modal" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-detail-body" class="p-6 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CLEAR ALL CONFIRMATION MODAL ==================== -->
+  <div id="modal-confirm-clear" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4 animate-fade-slide">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Clear All Student Records?</h3>
+      </div>
+      <p class="text-sm text-slate-600">
+        This will permanently delete all student sessions and reset all 6 groups to 0/4 members. This action cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="btn-cancel-clear" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+          Cancel
+        </button>
+        <button id="btn-confirm-clear" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
+          Yes, Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS & HKDSE BAFS 1(d) QUESTION BANK (8 CORE + 4 BONUS)
+    // =========================================================================
+    const GROUPS = ['Group 1', 'Group 2', 'Group 3', 'Group 4', 'Group 5', 'Group 6'];
+    const MAX_GROUP_MEMBERS = 4;
+    const TEACHER_PASSWORD = '12345678';
+    const CORE_COUNT = 8;
+    const BONUS_COUNT = 4;
+
+    const QUESTIONS = [
+      {
+        id: 'Q1',
+        tier: 'core',
+        shortTopic: 'Revolving Credit — Nature',
+        question: 'Which of the following best describes the nature of revolving credit?',
+        options: {
+          A: 'Borrowers must repay both the loan principal and interest with a fixed number of payments.',
+          B: 'Borrowers are allowed to borrow and repay money anytime within a pre-approved limit.',
+          C: 'Borrowers can only borrow money once and cannot borrow again after repayment.',
+          D: 'Borrowers are only allowed to borrow money for exactly one day.'
+        },
+        correct: 'B',
+        explanation: 'Under revolving credit (such as credit cards, overdrafts, and lines of credit), consumers are allowed to borrow and repay money anytime within a pre-approved limit, with no fixed repayment schedule limitation.',
+        takeaway: 'Revolving credit = borrow and repay anytime within a pre-approved limit.'
+      },
+      {
+        id: 'Q2',
+        tier: 'core',
+        shortTopic: 'Non-Revolving Credit — Instalment Loans',
+        question: 'Which type of consumer credit requires borrowers to repay both the loan principal and the interest with a fixed number of payments?',
+        options: {
+          A: 'Credit cards',
+          B: 'Overdrafts',
+          C: 'Lines of credit',
+          D: 'Instalment loans'
+        },
+        correct: 'D',
+        explanation: 'An instalment loan is a non-revolving loan. Consumers must repay both the loan principal and the interest with a fixed number of payments according to a fixed repayment schedule.',
+        takeaway: 'Instalment loans = non-revolving credit with a fixed repayment schedule.'
+      },
+      {
+        id: 'Q3',
+        tier: 'core',
+        shortTopic: 'Credit Cards — Advantages',
+        question: 'Amy is travelling abroad and wants a convenient, safe payment tool that enjoys worldwide acceptance and offers repayment flexibility. Which type of consumer credit best fits her needs?',
+        options: {
+          A: 'Credit card',
+          B: 'Bank overdraft',
+          C: 'Instalment loan',
+          D: 'Line of credit'
+        },
+        correct: 'A',
+        explanation: 'Key advantages of credit cards include repayment flexibility, convenience for making purchases, safety, and worldwide acceptance—making them ideal for everyday shopping and overseas travel.',
+        takeaway: 'Credit cards offer convenience for purchases, safety, repayment flexibility, and worldwide acceptance.'
+      },
+      {
+        id: 'Q4',
+        tier: 'core',
+        shortTopic: 'Overdrafts — Preventing Dishonoured Cheques',
+        question: 'Mr. Chan issued a cheque to pay a bill, but his current account balance is temporarily insufficient. Which type of consumer credit can prevent his cheque from being dishonoured?',
+        options: {
+          A: 'Instalment loan',
+          B: 'Credit card',
+          C: 'Overdraft',
+          D: 'Line of credit'
+        },
+        correct: 'C',
+        explanation: 'A bank overdraft provides short-term liquidity and specifically helps prevent a cheque from being dishonoured when there are insufficient funds in the current account.',
+        takeaway: 'Overdrafts prevent cheques from being dishonoured and provide short-term liquidity.'
+      },
+      {
+        id: 'Q5',
+        tier: 'core',
+        shortTopic: 'Overdrafts — Short-Term Liquidity',
+        question: 'Which of the following consumer credit facilities specifically provides short-term liquidity by allowing borrowers to borrow money for one day?',
+        options: {
+          A: 'Credit cards',
+          B: 'Overdrafts',
+          C: 'Instalment loans',
+          D: 'All of the above'
+        },
+        correct: 'B',
+        explanation: 'Among credit cards, overdrafts, and instalment loans, only overdrafts provide short-term liquidity by allowing borrowers to borrow money for as short as one day to cover temporary cash shortfalls.',
+        takeaway: 'Overdrafts provide immediate short-term liquidity (even for one day).'
+      },
+      {
+        id: 'Q6',
+        tier: 'core',
+        shortTopic: 'Credit Cards — Disadvantages',
+        question: 'Which of the following is a disadvantage of using credit cards?',
+        options: {
+          A: 'They lack repayment flexibility.',
+          B: 'They force the borrower to plan for repayment.',
+          C: 'They carry a risk of credit card abuse (overspending) and may be rejected by certain shops.',
+          D: 'They cannot be used outside Hong Kong.'
+        },
+        correct: 'C',
+        explanation: 'The disadvantages of credit cards include a high interest rate, the risk of credit card abuse (overspending), and rejection by certain shops (such as small cash-only merchants).',
+        takeaway: 'Credit card disadvantages: high interest rate, overspending risk, and rejection by certain shops.'
+      },
+      {
+        id: 'Q7',
+        tier: 'core',
+        shortTopic: 'Instalment Loans — Disadvantages',
+        question: 'What is the main disadvantage of an instalment loan compared with revolving credit facilities?',
+        options: {
+          A: 'It lacks repayment flexibility.',
+          B: 'It has a higher interest rate than credit cards and overdrafts.',
+          C: 'It easily becomes a trap for creating debt if used improperly.',
+          D: 'It has no limitation on the repayment schedule.'
+        },
+        correct: 'A',
+        explanation: 'Because instalment loans follow a fixed repayment schedule, they lack repayment flexibility—even though their fixed schedule helps force borrowers to plan for repayment and offers a lower interest rate.',
+        takeaway: 'Instalment loans offer lower interest and structured planning, but lack repayment flexibility.'
+      },
+      {
+        id: 'Q8',
+        tier: 'core',
+        shortTopic: 'Personal Loans — Lines of Credit',
+        question: 'A line of credit is a type of personal loan. Which of the following correctly describes its features?',
+        options: {
+          A: 'Non-revolving credit with a fixed repayment schedule.',
+          B: 'Revolving credit with repayment flexibility and an interest rate usually lower than credit cards and overdrafts.',
+          C: 'Non-revolving credit that prevents cheques from being dishonoured.',
+          D: 'Revolving credit with worldwide acceptance for retail purchases and higher interest than credit cards.'
+        },
+        correct: 'B',
+        explanation: 'A line of credit is a revolving personal loan: borrowers can borrow and repay anytime within a pre-approved limit with no fixed repayment schedule. It is convenient for borrowing money, offers repayment flexibility, and usually charges lower interest than credit cards and overdrafts.',
+        takeaway: 'Line of credit = revolving personal loan + repayment flexibility + usually lower interest than credit cards and overdrafts.'
+      },
+      {
+        id: 'Q9',
+        tier: 'bonus',
+        shortTopic: 'Difference: Revolving vs. Non-Revolving',
+        question: 'Which of the following correctly compares revolving credit and non-revolving credit?',
+        options: {
+          A: 'Revolving credit has a fixed repayment schedule and lower interest rate; non-revolving credit has no repayment limitation and higher interest rate.',
+          B: 'Revolving credit has lower flexibility and lower interest rate; non-revolving credit has higher flexibility and higher interest rate.',
+          C: 'Revolving credit has higher flexibility and a higher interest rate; non-revolving credit has a fixed repayment schedule and a lower interest rate.',
+          D: 'Both revolving credit and non-revolving credit have no limitation on the repayment schedule.'
+        },
+        correct: 'C',
+        explanation: 'Revolving credit has no limitation on its repayment schedule, giving it higher flexibility but generally a higher interest rate. Non-revolving credit has a fixed repayment schedule, giving it lower flexibility but a lower interest rate.',
+        takeaway: 'Revolving = higher flexibility, no schedule limit, higher interest. Non-revolving = lower flexibility, fixed schedule, lower interest.'
+      },
+      {
+        id: 'Q10',
+        tier: 'bonus',
+        shortTopic: 'Difference: Debt Trap & Repayment Planning',
+        question: 'Why are credit cards and overdrafts more likely to become a trap for creating debt than instalment loans?',
+        options: {
+          A: 'Credit cards and overdrafts have lower interest rates, encouraging borrowers to borrow less.',
+          B: 'Instalment loans have no limitation on repayment schedules, so borrowers can pay anytime.',
+          C: 'Credit cards and overdrafts have no fixed repayment schedule and do not force borrowers to plan for repayment, whereas instalment loans force borrowers to plan with fixed repayments.',
+          D: 'Instalment loans allow borrowers to borrow money for one day at a time.'
+        },
+        correct: 'C',
+        explanation: 'Both credit cards and overdrafts are revolving credit with high interest rates and no fixed repayment schedule—they do not force borrowers to plan for repayment and can become a debt trap if used improperly. Instalment loans force borrowers to plan for repayment through fixed payments at a lower interest rate.',
+        takeaway: 'Revolving flexibility + high interest = potential debt trap; instalment loans enforce disciplined repayment planning.'
+      },
+      {
+        id: 'Q11',
+        tier: 'bonus',
+        shortTopic: 'Difference: Overdrafts vs. Lines of Credit',
+        question: 'Both overdrafts and lines of credit are revolving credit facilities with repayment flexibility and can become a debt trap if used improperly. What is a key difference between them?',
+        options: {
+          A: 'Overdrafts have a fixed repayment schedule, while lines of credit have no limitation.',
+          B: 'Interest on a line of credit is usually lower than that on an overdraft, while an overdraft specifically helps prevent cheques from being dishonoured.',
+          C: 'Lines of credit are non-revolving loans, while overdrafts are revolving loans.',
+          D: 'Overdrafts force the borrower to plan for repayment, while lines of credit do not.'
+        },
+        correct: 'B',
+        explanation: 'Although both are revolving credit with no fixed repayment schedule, a line of credit usually carries a lower interest rate than an overdraft and is convenient for borrowing money, whereas an overdraft carries a high interest rate and specifically provides short-term liquidity and prevents cheques from being dishonoured.',
+        takeaway: 'Line of credit = usually lower interest than overdraft; Overdraft = prevents dishonoured cheques and offers 1-day short-term liquidity.'
+      },
+      {
+        id: 'Q12',
+        tier: 'bonus',
+        shortTopic: 'Applied Difference — Selecting Suitable Credit',
+        question: 'David needs to borrow $50,000 for home renovation. He worries he might lose track of repayments and fall into a debt trap, so he wants a lower interest rate and a structured plan that forces him to budget and repay regularly. Which option is most suitable, and why?',
+        options: {
+          A: 'Credit card — because it offers worldwide acceptance and repayment flexibility.',
+          B: 'Overdraft — because it provides one-day short-term liquidity and prevents dishonoured cheques.',
+          C: 'Line of credit — because it has no repayment schedule limitation and cannot create a debt trap.',
+          D: 'Instalment loan — because it charges a lower interest rate than credit cards and overdrafts, and its fixed repayment schedule forces him to plan for repayment.'
+        },
+        correct: 'D',
+        explanation: 'Unlike credit cards, overdrafts, and lines of credit (which are revolving and can become a debt trap if used improperly), an instalment loan has a fixed repayment schedule that forces David to plan for repayment and usually offers a lower interest rate than credit cards and overdrafts.',
+        takeaway: 'Choose an instalment loan when you need lower interest and a fixed schedule to enforce repayment discipline.'
+      }
+    ];
+
+    // Helper to safely escape user-supplied strings in HTML
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 2. FIREBASE INITIALIZATION & REAL-TIME STORAGE
+    // =========================================================================
+    const COLLECTION_NAME = 'consumer_credit_group_sessions';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bafs-consumer-credit-group-app';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useFirestore = false;
+    let allSessions = [];
+
+    const syncDot = document.getElementById('sync-dot');
+    const syncText = document.getElementById('sync-text');
+
+    function updateSyncBadge(mode, label) {
+      syncText.textContent = label;
+      syncDot.className = 'w-2 h-2 rounded-full ' + (
+        mode === 'live' ? 'bg-emerald-500' :
+        mode === 'local' ? 'bg-indigo-500' : 'bg-amber-400 animate-pulse'
+      );
+    }
+
+    async function initStorage() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+
+          if (currentUser) {
+            useFirestore = true;
+            updateSyncBadge('live', 'Live Sync');
+            subscribeToSessions();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Firebase unavailable, using local session mode:', err);
+      }
+
+      useFirestore = false;
+      updateSyncBadge('local', 'Local Mode');
+      onSessionsUpdated();
+    }
+
+    function getSessionsCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
+    }
+
+    function getSessionDocRef(sessionId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, sessionId);
+    }
+
+    function subscribeToSessions() {
+      if (!useFirestore || !currentUser) return;
+      onSnapshot(
+        getSessionsCollectionRef(),
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          allSessions = list;
+          onSessionsUpdated();
+        },
+        (error) => {
+          console.error('Firestore onSnapshot error:', error);
+          showToast('Live sync connection interrupted.', 'error');
+        }
+      );
+    }
+
+    async function saveSessionRecord(record) {
+      record.updatedAt = Date.now();
+      if (useFirestore && currentUser) {
+        try {
+          await setDoc(getSessionDocRef(record.id), record);
+        } catch (err) {
+          console.error('Error saving to Firestore:', err);
+          showToast('Could not save progress to cloud.', 'error');
+        }
+      } else {
+        const idx = allSessions.findIndex((s) => s.id === record.id);
+        if (idx >= 0) allSessions[idx] = { ...record };
+        else allSessions.unshift({ ...record });
+        onSessionsUpdated();
+      }
+    }
+
+    async function clearAllSessions() {
+      if (useFirestore && currentUser) {
+        try {
+          const snap = await getDocs(getSessionsCollectionRef());
+          const deletes = [];
+          snap.forEach((d) => deletes.push(deleteDoc(d.ref)));
+          await Promise.all(deletes);
+          showToast('All student & group records cleared.', 'success');
+        } catch (err) {
+          console.error('Error clearing Firestore:', err);
+          showToast('Failed to clear records.', 'error');
+        }
+      } else {
+        allSessions = [];
+        onSessionsUpdated();
+        showToast('All student & group records cleared.', 'success');
+      }
+    }
+
+    function onSessionsUpdated() {
+      renderGroupSelectionCards();
+      if (teacherUnlocked && !viewTeacher.classList.contains('hidden')) {
+        renderTeacherDashboard();
+      }
+      if (activeSession && !screenSummary.classList.contains('hidden')) {
+        updateStudentSummaryGroupStanding();
+      }
+    }
+
+    // =========================================================================
+    // 3. GROUP STATS & LEADERBOARD CALCULATION
+    // =========================================================================
+    function computeGroupStats() {
+      const statsMap = {};
+      GROUPS.forEach((g) => {
+        statsMap[g] = {
+          name: g,
+          members: [],
+          totalAnswered: 0,
+          totalCorrect: 0,
+          coreAnswered: 0,
+          coreCorrect: 0,
+          bonusAnswered: 0,
+          bonusCorrect: 0,
+          accuracy: null,
+          coreAcc: null,
+          bonusAcc: null
+        };
+      });
+
+      allSessions.forEach((s) => {
+        const g = statsMap[s.groupName];
+        if (!g) return;
+        g.members.push(s);
+        const answers = s.answers || {};
+        QUESTIONS.forEach((q) => {
+          const ans = answers[q.id];
+          if (ans) {
+            g.totalAnswered++;
+            if (ans.isCorrect) g.totalCorrect++;
+            if (q.tier === 'core') {
+              g.coreAnswered++;
+              if (ans.isCorrect) g.coreCorrect++;
+            } else {
+              g.bonusAnswered++;
+              if (ans.isCorrect) g.bonusCorrect++;
+            }
+          }
+        });
+      });
+
+      const list = Object.values(statsMap).map((g) => {
+        g.accuracy = g.totalAnswered > 0 ? Math.round((g.totalCorrect / g.totalAnswered) * 100) : null;
+        g.coreAcc = g.coreAnswered > 0 ? Math.round((g.coreCorrect / g.coreAnswered) * 100) : null;
+        g.bonusAcc = g.bonusAnswered > 0 ? Math.round((g.bonusCorrect / g.bonusAnswered) * 100) : null;
+        return g;
+      });
+
+      list.sort((a, b) => {
+        if (a.accuracy === null && b.accuracy === null) return a.name.localeCompare(b.name);
+        if (a.accuracy === null) return 1;
+        if (b.accuracy === null) return -1;
+        if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+        return b.totalCorrect - a.totalCorrect;
+      });
+
+      return list;
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION HELPER (NO alert/confirm)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center justify-between gap-3 animate-fade-slide ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. MODE SWITCHER & TEACHER PASSWORD LOCK (12345678)
+    // =========================================================================
+    let teacherUnlocked = false;
+    const tabStudent = document.getElementById('tab-student');
+    const tabTeacher = document.getElementById('tab-teacher');
+    const tabLockIcon = document.getElementById('tab-lock-icon');
+    const viewStudent = document.getElementById('view-student');
+    const viewTeacher = document.getElementById('view-teacher');
+    const lockModal = document.getElementById('modal-teacher-lock');
+    const pwInput = document.getElementById('input-teacher-password');
+    const pwError = document.getElementById('teacher-pw-error');
+
+    function showStudentView() {
+      viewStudent.classList.remove('hidden');
+      viewTeacher.classList.add('hidden');
+      tabStudent.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+      tabTeacher.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 inline-flex items-center gap-1.5';
+    }
+
+    function showTeacherView() {
+      viewTeacher.classList.remove('hidden');
+      viewStudent.classList.add('hidden');
+      tabTeacher.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm inline-flex items-center gap-1.5';
+      tabStudent.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+      renderTeacherDashboard();
+    }
+
+    tabStudent.addEventListener('click', showStudentView);
+
+    tabTeacher.addEventListener('click', () => {
+      if (teacherUnlocked) {
+        showTeacherView();
+      } else {
+        pwInput.value = '';
+        pwError.classList.add('hidden');
+        lockModal.classList.remove('hidden');
+        setTimeout(() => pwInput.focus(), 60);
+      }
+    });
+
+    document.getElementById('btn-toggle-pw-visibility').addEventListener('click', () => {
+      const isPassword = pwInput.type === 'password';
+      pwInput.type = isPassword ? 'text' : 'password';
+      document.getElementById('icon-eye-open').classList.toggle('hidden', isPassword);
+      document.getElementById('icon-eye-closed').classList.toggle('hidden', !isPassword);
+    });
+
+    document.getElementById('btn-cancel-teacher-lock').addEventListener('click', () => {
+      lockModal.classList.add('hidden');
+      showStudentView();
+    });
+
+    document.getElementById('teacher-password-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pwInput.value === TEACHER_PASSWORD) {
+        teacherUnlocked = true;
+        tabLockIcon.classList.add('text-emerald-500');
+        lockModal.classList.add('hidden');
+        showTeacherView();
+        showToast('Teacher Dashboard unlocked.', 'success');
+      } else {
+        pwError.classList.remove('hidden');
+        pwInput.select();
+      }
+    });
+
+    document.getElementById('btn-lock-dashboard').addEventListener('click', () => {
+      teacherUnlocked = false;
+      tabLockIcon.classList.remove('text-emerald-500');
+      showStudentView();
+      showToast('Teacher Dashboard locked.', 'info');
+    });
+
+    // =========================================================================
+    // 6. STUDENT SIGN-IN & GROUP CARDS (STRICT 4-MEMBER CAP)
+    // =========================================================================
+    let selectedGroupName = null;
+
+    function renderGroupSelectionCards() {
+      const grid = document.getElementById('group-cards-grid');
+      if (!grid) return;
+
+      const groupMembersMap = {};
+      GROUPS.forEach((g) => (groupMembersMap[g] = []));
+      allSessions.forEach((s) => {
+        if (groupMembersMap[s.groupName]) {
+          groupMembersMap[s.groupName].push(s.studentName);
+        }
+      });
+
+      if (selectedGroupName && groupMembersMap[selectedGroupName].length >= MAX_GROUP_MEMBERS) {
+        selectedGroupName = null;
+      }
+
+      grid.innerHTML = '';
+      GROUPS.forEach((groupName) => {
+        const members = groupMembersMap[groupName];
+        const count = members.length;
+        const isFull = count >= MAX_GROUP_MEMBERS;
+        const isSelected = selectedGroupName === groupName && !isFull;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isFull;
+        btn.className = isFull
+          ? 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-slate-100/80 opacity-75 cursor-not-allowed transition'
+          : isSelected
+            ? 'text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/80 shadow-sm transition'
+            : 'text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 bg-white transition';
+
+        const memberPreview = count === 0
+          ? '<span class="text-slate-400 italic">No members yet</span>'
+          : members.map((m) => `<span class="inline-block bg-white border border-slate-200 px-1.5 py-0.5 rounded text-[11px] text-slate-700 font-medium">${escapeHtml(m)}</span>`).join(' ');
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-sm ${isSelected ? 'text-indigo-800' : 'text-slate-900'}">${groupName}</span>
+            ${isFull
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">FULL (4/4)</span>'
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${count} / 4</span>`
+            }
+          </div>
+          <div class="flex flex-wrap gap-1 min-h-[24px] items-center">
+            ${memberPreview}
+          </div>
+        `;
+
+        if (!isFull) {
+          btn.addEventListener('click', () => {
+            selectedGroupName = groupName;
+            renderGroupSelectionCards();
+          });
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 7. STUDENT ACTIVITY FLOW (8 CORE + 4 BONUS)
+    // =========================================================================
+    let activeSession = null;
+    let currentQIndex = 0;
+    let selectedOption = null;
+    let isSubmitted = false;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    const screenSignin = document.getElementById('student-signin');
+    const screenQuiz = document.getElementById('student-quiz');
+    const screenCheckpoint = document.getElementById('student-checkpoint');
+    const screenSummary = document.getElementById('student-summary');
+
+    function showStudentScreen(screenName) {
+      screenSignin.classList.add('hidden');
+      screenQuiz.classList.add('hidden');
+      screenCheckpoint.classList.add('hidden');
+      screenSummary.classList.add('hidden');
+      if (screenName === 'signin') screenSignin.classList.remove('hidden');
+      if (screenName === 'quiz') screenQuiz.classList.remove('hidden');
+      if (screenName === 'checkpoint') screenCheckpoint.classList.remove('hidden');
+      if (screenName === 'summary') screenSummary.classList.remove('hidden');
+    }
+
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+    }
+
+    document.getElementById('signin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('input-student-name').value.trim();
+      const classInput = document.getElementById('input-student-class').value.trim();
+      const errBox = document.getElementById('signin-error');
+
+      if (!nameInput || !classInput) {
+        errBox.textContent = 'Please enter both your Student Name and Class & Class No.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!selectedGroupName) {
+        errBox.textContent = 'Please select an available group (Groups 1–6) before starting.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const currentMembersInGroup = allSessions.filter((s) => s.groupName === selectedGroupName).length;
+      if (currentMembersInGroup >= MAX_GROUP_MEMBERS) {
+        errBox.textContent = `${selectedGroupName} is already full (4/4 members). Please select another group.`;
+        errBox.classList.remove('hidden');
+        selectedGroupName = null;
+        renderGroupSelectionCards();
+        return;
+      }
+
+      errBox.classList.add('hidden');
+
+      const sessionId = 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      activeSession = {
+        id: sessionId,
+        studentName: nameInput,
+        studentClass: classInput,
+        groupName: selectedGroupName,
+        status: 'in_progress',
+        currentQuestionIndex: 0,
+        answers: {},
+        coreScore: 0,
+        bonusScore: 0,
+        totalScore: 0,
+        explanationCount: 0,
+        startedAt: Date.now(),
+        updatedAt: Date.now()
+      };
+
+      await saveSessionRecord(activeSession);
+      currentQIndex = 0;
+      startTimer();
+      showStudentScreen('quiz');
+      renderCurrentQuestion();
+    });
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[currentQIndex];
+      selectedOption = null;
+      isSubmitted = false;
+
+      document.getElementById('quiz-q-counter').textContent = `Question ${currentQIndex + 1} of ${QUESTIONS.length}`;
+      document.getElementById('quiz-group-badge').textContent = activeSession.groupName;
+
+      const tierBadge = document.getElementById('quiz-tier-badge');
+      if (q.tier === 'core') {
+        tierBadge.textContent = 'Level 1: Core';
+        tierBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+      } else {
+        tierBadge.textContent = 'Level 2: Bonus Challenge';
+        tierBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      }
+
+      document.getElementById('quiz-live-score').textContent = activeSession.totalScore;
+      const pct = Math.round(((currentQIndex + 1) / QUESTIONS.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-fade-slide');
+      void card.offsetWidth;
+      card.classList.add('animate-fade-slide');
+
+      document.getElementById('question-text').textContent = `${q.id}. ${q.question}`;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach((letter) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.option = letter;
+        btn.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3.5 group';
+        btn.innerHTML = `
+          <span class="option-letter w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${letter}
+          </span>
+          <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">${escapeHtml(q.options[letter])}</span>
+        `;
+        btn.addEventListener('click', () => handleSelectOption(letter));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('btn-submit-answer').disabled = true;
+      document.getElementById('submit-action-wrap').classList.remove('hidden');
+      document.getElementById('feedback-section').classList.add('hidden');
+      document.getElementById('explanation-box').classList.add('hidden');
+      document.getElementById('btn-need-explanation').disabled = false;
+      document.getElementById('btn-need-explanation').classList.remove('opacity-60');
+    }
+
+    function handleSelectOption(letter) {
+      if (isSubmitted) return;
+      selectedOption = letter;
+      document.getElementById('btn-submit-answer').disabled = false;
+
+      document.querySelectorAll('.option-card').forEach((card) => {
+        const opt = card.dataset.option;
+        const badge = card.querySelector('.option-letter');
+        if (opt === letter) {
+          card.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition flex items-start gap-3.5 shadow-sm';
+          badge.className = 'option-letter w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          card.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 transition flex items-start gap-3.5';
+          badge.className = 'option-letter w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0';
+        }
+      });
+    }
+
+    document.getElementById('btn-submit-answer').addEventListener('click', async () => {
+      if (!selectedOption || isSubmitted) return;
+      isSubmitted = true;
+
+      const q = QUESTIONS[currentQIndex];
+      const isCorrect = selectedOption === q.correct;
+
+      activeSession.answers[q.id] = {
+        selected: selectedOption,
+        correct: q.correct,
+        isCorrect: isCorrect,
+        viewedExplanation: false
+      };
+
+      let core = 0, bonus = 0;
+      QUESTIONS.forEach((item) => {
+        const ans = activeSession.answers[item.id];
+        if (ans && ans.isCorrect) {
+          if (item.tier === 'core') core++;
+          else bonus++;
+        }
+      });
+      activeSession.coreScore = core;
+      activeSession.bonusScore = bonus;
+      activeSession.totalScore = core + bonus;
+      activeSession.currentQuestionIndex = currentQIndex + 1;
+
+      document.getElementById('quiz-live-score').textContent = activeSession.totalScore;
+
+      document.querySelectorAll('.option-card').forEach((card) => {
+        card.disabled = true;
+        const opt = card.dataset.option;
+        const badge = card.querySelector('.option-letter');
+
+        if (opt === q.correct) {
+          card.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 transition flex items-start gap-3.5';
+          badge.className = 'option-letter w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0';
+        } else if (opt === selectedOption && !isCorrect) {
+          card.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 transition flex items-start gap-3.5';
+          badge.className = 'option-letter w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          card.className = 'option-card w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50/60 opacity-60 flex items-start gap-3.5';
+          badge.className = 'option-letter w-7 h-7 rounded-lg bg-slate-200 text-slate-500 font-bold text-sm flex items-center justify-center shrink-0';
+        }
+      });
+
+      document.getElementById('submit-action-wrap').classList.add('hidden');
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackSubtitle = document.getElementById('feedback-subtitle');
+
+      if (isCorrect) {
+        feedbackBanner.className = 'rounded-xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 flex items-start gap-3';
+        feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        feedbackTitle.textContent = 'Correct! Great point for your group.';
+        feedbackSubtitle.textContent = 'Click "Need Explanation?" to review the concept, or proceed to the next question.';
+      } else {
+        feedbackBanner.className = 'rounded-xl p-4 border border-rose-200 bg-rose-50 text-rose-900 flex items-start gap-3';
+        feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        feedbackTitle.textContent = `Not quite — the correct answer is (${q.correct}).`;
+        feedbackSubtitle.textContent = 'Click "Need Explanation?" below to understand why before moving on.';
+      }
+
+      const nextLabel = currentQIndex === CORE_COUNT - 1
+        ? 'Continue to Checkpoint →'
+        : currentQIndex === QUESTIONS.length - 1
+          ? 'Finish & View Summary →'
+          : 'Next Question →';
+      document.getElementById('btn-next-label').textContent = nextLabel;
+      document.getElementById('btn-next-from-explanation').textContent = `Got it! ${nextLabel}`;
+
+      document.getElementById('feedback-section').classList.remove('hidden');
+      await saveSessionRecord(activeSession);
+    });
+
+    document.getElementById('btn-need-explanation').addEventListener('click', async () => {
+      const q = QUESTIONS[currentQIndex];
+      document.getElementById('explanation-body').textContent = q.explanation;
+      document.getElementById('explanation-takeaway').textContent = q.takeaway;
+      document.getElementById('explanation-box').classList.remove('hidden');
+
+      if (activeSession && activeSession.answers[q.id] && !activeSession.answers[q.id].viewedExplanation) {
+        activeSession.answers[q.id].viewedExplanation = true;
+        activeSession.explanationCount = Object.values(activeSession.answers).filter((a) => a.viewedExplanation).length;
+        await saveSessionRecord(activeSession);
+      }
+
+      document.getElementById('btn-need-explanation').disabled = true;
+      document.getElementById('btn-need-explanation').classList.add('opacity-60');
+      document.getElementById('explanation-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    async function handleAdvance() {
+      if (currentQIndex === CORE_COUNT - 1) {
+        document.getElementById('checkpoint-core-score').textContent = `${activeSession.coreScore} / ${CORE_COUNT}`;
+        const stats = computeGroupStats();
+        const myGroup = stats.find((g) => g.name === activeSession.groupName);
+        document.getElementById('checkpoint-group-label').textContent = `${activeSession.groupName} Live Accuracy`;
+        document.getElementById('checkpoint-group-acc').textContent = myGroup && myGroup.accuracy !== null ? `${myGroup.accuracy}%` : '—';
+        showStudentScreen('checkpoint');
+      } else if (currentQIndex === QUESTIONS.length - 1) {
+        stopTimer();
+        activeSession.status = 'completed_bonus';
+        await saveSessionRecord(activeSession);
+        renderStudentSummary();
+        showStudentScreen('summary');
+      } else {
+        currentQIndex++;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('btn-next-question').addEventListener('click', handleAdvance);
+    document.getElementById('btn-next-from-explanation').addEventListener('click', handleAdvance);
+
+    document.getElementById('btn-start-bonus').addEventListener('click', () => {
+      currentQIndex = CORE_COUNT;
+      showStudentScreen('quiz');
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-finish-core-only').addEventListener('click', async () => {
+      stopTimer();
+      activeSession.status = 'completed_core';
+      await saveSessionRecord(activeSession);
+      renderStudentSummary();
+      showStudentScreen('summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function updateStudentSummaryGroupStanding() {
+      if (!activeSession) return;
+      const ranked = computeGroupStats();
+      const idx = ranked.findIndex((g) => g.name === activeSession.groupName);
+      const myGroup = ranked[idx];
+      document.getElementById('summary-group-title').textContent = `${activeSession.groupName} Standing`;
+      if (myGroup && myGroup.accuracy !== null) {
+        document.getElementById('summary-group-standing').textContent = `#${idx + 1} (${myGroup.accuracy}%)`;
+      } else {
+        document.getElementById('summary-group-standing').textContent = '—';
+      }
+    }
+
+    function renderStudentSummary() {
+      const attemptedCount = Object.keys(activeSession.answers).length;
+      const didBonus = activeSession.status === 'completed_bonus';
+      const acc = attemptedCount > 0 ? Math.round((activeSession.totalScore / attemptedCount) * 100) : 0;
+
+      document.getElementById('summary-student-heading').textContent =
+        `Well Done, ${activeSession.studentName} (${activeSession.studentClass} • ${activeSession.groupName})!`;
+      document.getElementById('summary-core-score').textContent = `${activeSession.coreScore} / ${CORE_COUNT}`;
+      document.getElementById('summary-bonus-score').textContent = didBonus ? `${activeSession.bonusScore} / ${BONUS_COUNT}` : 'Skipped';
+      document.getElementById('summary-accuracy').textContent = `${acc}%`;
+      updateStudentSummaryGroupStanding();
+
+      const reviewList = document.getElementById('summary-review-list');
+      reviewList.innerHTML = '';
+      QUESTIONS.forEach((q) => {
+        const ans = activeSession.answers[q.id];
+        if (!ans) return;
+        const item = document.createElement('div');
+        item.className = `rounded-xl border p-4 ${ans.isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold uppercase ${q.tier === 'core' ? 'text-indigo-700' : 'text-amber-700'}">
+              ${q.id} • ${q.tier === 'core' ? 'Core' : 'Bonus'}
+            </span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ans.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${ans.isCorrect ? 'Correct' : `Incorrect (Your answer: ${ans.selected}, Correct: ${ans.correct})`}
+            </span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900 mb-2">${escapeHtml(q.question)}</p>
+          <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Explanation:</strong> ${escapeHtml(q.explanation)}</p>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    document.getElementById('btn-toggle-review').addEventListener('click', () => {
+      const list = document.getElementById('summary-review-list');
+      const label = document.getElementById('review-toggle-label');
+      const isHidden = list.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Show Details' : 'Hide Details';
+    });
+
+    document.getElementById('btn-new-session').addEventListener('click', () => {
+      activeSession = null;
+      selectedGroupName = null;
+      document.getElementById('input-student-name').value = '';
+      document.getElementById('input-student-class').value = '';
+      renderGroupSelectionCards();
+      showStudentScreen('signin');
+    });
+
+    // =========================================================================
+    // 8. TEACHER MONITORING DASHBOARD & GROUP LEADERBOARD
+    // =========================================================================
+    const teacherSearchInput = document.getElementById('teacher-search');
+    const teacherGroupFilter = document.getElementById('teacher-group-filter');
+
+    teacherSearchInput.addEventListener('input', () => renderStudentProgressTable());
+    teacherGroupFilter.addEventListener('change', () => {
+      renderGroupLeaderboard();
+      renderStudentProgressTable();
+    });
+
+    document.getElementById('btn-show-all-groups').addEventListener('click', () => {
+      teacherGroupFilter.value = 'all';
+      renderGroupLeaderboard();
+      renderStudentProgressTable();
+    });
+
+    function renderTeacherDashboard() {
+      renderTeacherKPIs();
+      renderGroupLeaderboard();
+      renderStudentProgressTable();
+      renderQuestionAnalytics();
+    }
+
+    function renderTeacherKPIs() {
+      const totalStudents = allSessions.length;
+      const totalCapacity = GROUPS.length * MAX_GROUP_MEMBERS;
+      document.getElementById('kpi-total-students').textContent = totalStudents;
+      document.getElementById('kpi-total-meta').textContent = `${totalStudents} / ${totalCapacity} seats filled`;
+
+      const rankedGroups = computeGroupStats();
+      const topGroup = rankedGroups.find((g) => g.accuracy !== null);
+      if (topGroup) {
+        document.getElementById('kpi-top-group').textContent = topGroup.name;
+        document.getElementById('kpi-top-group-acc').textContent = `${topGroup.accuracy}% accuracy (${topGroup.totalCorrect}/${topGroup.totalAnswered})`;
+      } else {
+        document.getElementById('kpi-top-group').textContent = '—';
+        document.getElementById('kpi-top-group-acc').textContent = 'No scores yet';
+      }
+
+      const coreIds = QUESTIONS.filter((q) => q.tier === 'core').map((q) => q.id);
+      const bonusIds = QUESTIONS.filter((q) => q.tier === 'bonus').map((q) => q.id);
+
+      const coreSessions = allSessions.filter((s) => Object.keys(s.answers || {}).some((k) => coreIds.includes(k)));
+      if (coreSessions.length > 0) {
+        const avgCore = coreSessions.reduce((sum, s) => sum + (s.coreScore || 0), 0) / coreSessions.length;
+        document.getElementById('kpi-avg-core').textContent = `${Math.round((avgCore / CORE_COUNT) * 100)}%`;
+        document.getElementById('kpi-avg-core-raw').textContent = `${avgCore.toFixed(1)} / ${CORE_COUNT}.0 avg`;
+      } else {
+        document.getElementById('kpi-avg-core').textContent = '—';
+        document.getElementById('kpi-avg-core-raw').textContent = 'Level 1 Foundation';
+      }
+
+      const bonusSessions = allSessions.filter((s) => Object.keys(s.answers || {}).some((k) => bonusIds.includes(k)));
+      if (bonusSessions.length > 0) {
+        const avgBonus = bonusSessions.reduce((sum, s) => sum + (s.bonusScore || 0), 0) / bonusSessions.length;
+        document.getElementById('kpi-avg-bonus').textContent = `${Math.round((avgBonus / BONUS_COUNT) * 100)}%`;
+        document.getElementById('kpi-avg-bonus-raw').textContent = `${avgBonus.toFixed(1)} / ${BONUS_COUNT}.0 avg`;
+      } else {
+        document.getElementById('kpi-avg-bonus').textContent = '—';
+        document.getElementById('kpi-avg-bonus-raw').textContent = 'Level 2 Challenge';
+      }
+
+      let hardest = null;
+      QUESTIONS.forEach((q) => {
+        let attempts = 0;
+        let correct = 0;
+        allSessions.forEach((s) => {
+          const ans = s.answers && s.answers[q.id];
+          if (ans) {
+            attempts++;
+            if (ans.isCorrect) correct++;
+          }
+        });
+        if (attempts > 0) {
+          const pct = Math.round((correct / attempts) * 100);
+          if (!hardest || pct < hardest.pct) {
+            hardest = { id: q.id, topic: q.shortTopic, pct, attempts };
+          }
+        }
+      });
+
+      if (hardest) {
+        document.getElementById('kpi-hardest-q').textContent = `${hardest.id} (${hardest.pct}%)`;
+        document.getElementById('kpi-hardest-q-meta').textContent = hardest.topic;
+      } else {
+        document.getElementById('kpi-hardest-q').textContent = '—';
+        document.getElementById('kpi-hardest-q-meta').textContent = 'No responses yet';
+      }
+    }
+
+    function renderGroupLeaderboard() {
+      const grid = document.getElementById('group-leaderboard-grid');
+      const activeFilter = teacherGroupFilter.value;
+      const ranked = computeGroupStats();
+
+      grid.innerHTML = '';
+      ranked.forEach((g, idx) => {
+        const isSelected = activeFilter === g.name;
+        const isFull = g.members.length >= MAX_GROUP_MEMBERS;
+        const hasScores = g.accuracy !== null;
+        const medal = hasScores && idx === 0 ? '🥇' : hasScores && idx === 1 ? '🥈' : hasScores && idx === 2 ? '🥉' : `#${idx + 1}`;
+        const barColor = !hasScores ? 'bg-slate-200' : g.accuracy >= 75 ? 'bg-emerald-500' : g.accuracy >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+        const accColor = !hasScores ? 'text-slate-400' : g.accuracy >= 75 ? 'text-emerald-700' : g.accuracy >= 50 ? 'text-amber-700' : 'text-rose-700';
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left rounded-2xl border-2 p-4 transition shadow-sm ${
+          isSelected
+            ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-200'
+            : hasScores && idx === 0
+              ? 'border-amber-300 bg-amber-50/30 hover:border-amber-400'
+              : 'border-slate-200 bg-white hover:border-indigo-300'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-extrabold">${medal}</span>
+              <div>
+                <div class="font-extrabold text-slate-900 text-sm sm:text-base">${g.name}</div>
+                <div class="text-[11px] font-semibold ${isFull ? 'text-rose-600' : 'text-slate-500'}">
+                  ${g.members.length} / ${MAX_GROUP_MEMBERS} members ${isFull ? '• FULL' : ''}
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xl sm:text-2xl font-extrabold ${accColor}">${hasScores ? `${g.accuracy}%` : '—'}</div>
+              <div class="text-[11px] text-slate-500 font-medium">${g.totalCorrect}/${g.totalAnswered} correct</div>
+            </div>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-3">
+            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${hasScores ? g.accuracy : 0}%"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+            <span>Core: <strong class="text-indigo-700">${g.coreAcc !== null ? `${g.coreAcc}%` : '—'}</strong></span>
+            <span>Bonus: <strong class="text-amber-700">${g.bonusAcc !== null ? `${g.bonusAcc}%` : '—'}</strong></span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          teacherGroupFilter.value = activeFilter === g.name ? 'all' : g.name;
+          renderGroupLeaderboard();
+          renderStudentProgressTable();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderStudentProgressTable() {
+      const tbody = document.getElementById('teacher-student-tbody');
+      const query = teacherSearchInput.value.trim().toLowerCase();
+      const groupFilter = teacherGroupFilter.value;
+
+      const filtered = allSessions.filter((s) => {
+        const matchesGroup = groupFilter === 'all' || s.groupName === groupFilter;
+        const matchesQuery =
+          !query ||
+          (s.studentName || '').toLowerCase().includes(query) ||
+          (s.studentClass || '').toLowerCase().includes(query) ||
+          (s.groupName || '').toLowerCase().includes(query);
+        return matchesGroup && matchesQuery;
+      });
+
+      document.getElementById('table-count-badge').textContent = `${filtered.length} student${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('table-filter-subtitle').textContent =
+        groupFilter === 'all'
+          ? 'Showing all students across Groups 1–6.'
+          : `Filtered by ${groupFilter} (${filtered.length} student${filtered.length === 1 ? '' : 's'}).`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-slate-400 text-sm">
+              ${allSessions.length === 0
+                ? 'No student records yet. Click <strong>"Load Demo Class Data"</strong> or have students join a group.'
+                : 'No matching students found for the current search/group filter.'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach((s) => {
+        const answers = s.answers || {};
+        const answeredCount = Object.keys(answers).length;
+        const acc = answeredCount > 0 ? Math.round(((s.totalScore || 0) / answeredCount) * 100) : 0;
+
+        let statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">In Progress</span>';
+        if (s.status === 'completed_bonus') {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Completed (Core+Bonus)</span>';
+        } else if (s.status === 'completed_core') {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Completed (Core Only)</span>';
+        }
+
+        const bonusDisplay = s.status === 'completed_core'
+          ? '<span class="text-xs font-semibold text-slate-400">Skipped</span>'
+          : `<span class="font-bold text-slate-800">${s.bonusScore || 0}</span><span class="text-slate-400">/${BONUS_COUNT}</span>`;
+
+        const accClass = acc >= 75 ? 'text-emerald-700 bg-emerald-50' : acc >= 50 ? 'text-amber-700 bg-amber-50' : 'text-rose-700 bg-rose-50';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-slate-900">${escapeHtml(s.studentName)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(s.studentClass)}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(s.groupName)}</span>
+          </td>
+          <td class="py-3.5 px-4">${statusBadge}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="font-bold text-slate-800">${s.coreScore || 0}</span><span class="text-slate-400">/${CORE_COUNT}</span>
+          </td>
+          <td class="py-3.5 px-4 text-center">${bonusDisplay}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${accClass}">${answeredCount > 0 ? `${acc}%` : '—'}</span>
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+              ${s.explanationCount || 0}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <button type="button" class="btn-view-student px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition">
+              Details
+            </button>
+          </td>
+        `;
+
+        tr.querySelector('.btn-view-student').addEventListener('click', () => openStudentDetailsModal(s));
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openStudentDetailsModal(s) {
+      document.getElementById('modal-detail-name').textContent = `${s.studentName} (${s.studentClass} • ${s.groupName})`;
+      document.getElementById('modal-detail-meta').textContent =
+        `Core: ${s.coreScore || 0}/${CORE_COUNT} • Bonus: ${s.status === 'completed_core' ? 'Skipped' : `${s.bonusScore || 0}/${BONUS_COUNT}`} • Explanations Clicked: ${s.explanationCount || 0}`;
+
+      const body = document.getElementById('modal-detail-body');
+      body.innerHTML = '';
+
+      QUESTIONS.forEach((q) => {
+        const ans = s.answers && s.answers[q.id];
+        const row = document.createElement('div');
+        row.className = 'rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+
+        let statusHtml = '<span class="text-xs font-semibold text-slate-400">Not attempted</span>';
+        if (ans) {
+          statusHtml = `
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ans.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${ans.isCorrect ? `Correct (${ans.selected})` : `Wrong (${ans.selected} • Ans: ${ans.correct})`}
+              </span>
+              ${ans.viewedExplanation ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Viewed Explanation</span>' : ''}
+            </div>
+          `;
+        }
+
+        row.innerHTML = `
+          <div>
+            <div class="text-xs font-bold ${q.tier === 'core' ? 'text-indigo-700' : 'text-amber-700'}">${q.id} • ${escapeHtml(q.shortTopic)}</div>
+            <div class="text-xs text-slate-600 mt-0.5 line-clamp-2">${escapeHtml(q.question)}</div>
+          </div>
+          <div class="shrink-0">${statusHtml}</div>
+        `;
+        body.appendChild(row);
+      });
+
+      document.getElementById('modal-student-details').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-close-detail-modal').addEventListener('click', () => {
+      document.getElementById('modal-student-details').classList.add('hidden');
+    });
+
+    function renderQuestionAnalytics() {
+      const coreContainer = document.getElementById('analytics-core-list');
+      const bonusContainer = document.getElementById('analytics-bonus-list');
+      coreContainer.innerHTML = '';
+      bonusContainer.innerHTML = '';
+
+      QUESTIONS.forEach((q) => {
+        let attempts = 0;
+        let correct = 0;
+        let expClicks = 0;
+        const dist = { A: 0, B: 0, C: 0, D: 0 };
+
+        allSessions.forEach((s) => {
+          const ans = s.answers && s.answers[q.id];
+          if (ans) {
+            attempts++;
+            if (ans.isCorrect) correct++;
+            if (ans.viewedExplanation) expClicks++;
+            if (dist[ans.selected] !== undefined) dist[ans.selected]++;
+          }
+        });
+
+        const pct = attempts > 0 ? Math.round((correct / attempts) * 100) : null;
+        const barColor = pct === null ? 'bg-slate-200' : pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+        const pctColor = pct === null ? 'text-slate-400' : pct >= 75 ? 'text-emerald-700' : pct >= 50 ? 'text-amber-700' : 'text-rose-700';
+
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 p-4 bg-slate-50/40';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+            <div>
+              <span class="font-extrabold text-sm text-slate-900">${q.id}: ${escapeHtml(q.shortTopic)}</span>
+              <span class="ml-2 text-xs font-semibold text-slate-500">(Ans: ${q.correct})</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-bold">
+              <span class="text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                Explanations: ${expClicks}
+              </span>
+              <span class="${pctColor} text-sm">${pct !== null ? `${pct}% (${correct}/${attempts})` : 'No data'}</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2.5">
+            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct !== null ? pct : 0}%"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            ${['A', 'B', 'C', 'D'].map((opt) => `
+              <span class="px-2 py-0.5 rounded-md font-semibold ${
+                opt === q.correct
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                  : 'bg-white text-slate-600 border border-slate-200'
+              }">
+                ${opt}: ${dist[opt]}
+              </span>
+            `).join('')}
+          </div>
+        `;
+
+        if (q.tier === 'core') coreContainer.appendChild(card);
+        else bonusContainer.appendChild(card);
+      });
+    }
+
+    // Export CSV
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (allSessions.length === 0) {
+        showToast('No student data to export yet.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Group', 'Student Name', 'Class', 'Status',
+        `Core Score (/${CORE_COUNT})`, `Bonus Score (/${BONUS_COUNT})`,
+        'Accuracy %', 'Explanations Viewed', ...QUESTIONS.map((q) => q.id)
+      ];
+
+      const rows = allSessions.map((s) => {
+        const answers = s.answers || {};
+        const answeredCount = Object.keys(answers).length;
+        const acc = answeredCount > 0 ? Math.round(((s.totalScore || 0) / answeredCount) * 100) : 0;
+        const qCells = QUESTIONS.map((q) => {
+          const ans = answers[q.id];
+          if (!ans) return '';
+          return `${ans.selected}${ans.isCorrect ? ' (✓)' : ' (✗)'}${ans.viewedExplanation ? ' [Exp]' : ''}`;
+        });
+        return [
+          s.groupName || '',
+          s.studentName || '',
+          s.studentClass || '',
+          s.status || '',
+          s.coreScore || 0,
+          s.status === 'completed_core' ? 'Skipped' : (s.bonusScore || 0),
+          `${acc}%`,
+          s.explanationCount || 0,
+          ...qCells
+        ];
+      });
+
+      const csvContent = [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `BAFS_Consumer_Credit_Results_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported successfully.', 'success');
+    });
+
+    // Clear All Records Modal
+    const modalClear = document.getElementById('modal-confirm-clear');
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      modalClear.classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-clear').addEventListener('click', () => {
+      modalClear.classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-clear').addEventListener('click', async () => {
+      modalClear.classList.add('hidden');
+      await clearAllSessions();
+    });
+
+    // Load Demo Class Data (17 Realistic HK S4 BAFS Students across Groups 1–6; Group 1 is FULL 4/4)
+    document.getElementById('btn-load-demo').addEventListener('click', async () => {
+      const demoSpecs = [
+        // Group 1 (4/4 FULL)
+        { id: 'demo_g1_1', group: 'Group 1', name: 'Wong Ka Ming', cls: '4A - 28', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'B', Q12:'D' }, exp: ['Q11'] },
+        { id: 'demo_g1_2', group: 'Group 1', name: 'Chan Siu Ling', cls: '4A - 04', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'B', Q12:'D' }, exp: ['Q8'] },
+        { id: 'demo_g1_3', group: 'Group 1', name: 'Lee Ho Yin', cls: '4A - 15', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'A', Q12:'D' }, exp: ['Q11'] },
+        { id: 'demo_g1_4', group: 'Group 1', name: 'Cheung Wing Yan', cls: '4A - 07', status: 'completed_core', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B' }, exp: ['Q5'] },
+        // Group 2 (3/4)
+        { id: 'demo_g2_1', group: 'Group 2', name: 'Lam Tsz Hin', cls: '4A - 13', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'B', Q12:'D' }, exp: [] },
+        { id: 'demo_g2_2', group: 'Group 2', name: 'Ng Lok Yi', cls: '4A - 21', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'A', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'C', Q12:'D' }, exp: ['Q5', 'Q11'] },
+        { id: 'demo_g2_3', group: 'Group 2', name: 'Ho Chun Kit', cls: '4A - 10', status: 'completed_core', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'B', Q8:'B' }, exp: ['Q7'] },
+        // Group 3 (3/4)
+        { id: 'demo_g3_1', group: 'Group 3', name: 'Tsang Mei Ling', cls: '4A - 25', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'A', Q9:'C', Q10:'C', Q11:'B', Q12:'D' }, exp: ['Q8'] },
+        { id: 'demo_g3_2', group: 'Group 3', name: 'Yip Kwok Wai', cls: '4A - 30', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'B', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'A', Q10:'C', Q11:'C', Q12:'D' }, exp: ['Q4', 'Q9', 'Q11'] },
+        { id: 'demo_g3_3', group: 'Group 3', name: 'Chow Hiu Tung', cls: '4A - 08', status: 'in_progress', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C' }, exp: [] },
+        // Group 4 (3/4)
+        { id: 'demo_g4_1', group: 'Group 4', name: 'Tam Chi Hang', cls: '4A - 24', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'D', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'B', Q11:'A', Q12:'D' }, exp: ['Q5', 'Q10', 'Q11'] },
+        { id: 'demo_g4_2', group: 'Group 4', name: 'Lau Pui Shan', cls: '4A - 14', status: 'completed_core', picks: { Q1:'B', Q2:'C', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B' }, exp: ['Q2'] },
+        { id: 'demo_g4_3', group: 'Group 4', name: 'Kwok Man Hin', cls: '4A - 12', status: 'completed_core', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'A', Q6:'A', Q7:'A', Q8:'D' }, exp: ['Q5', 'Q6', 'Q8'] },
+        // Group 5 (2/4)
+        { id: 'demo_g5_1', group: 'Group 5', name: 'Ma Tsz Ching', cls: '4A - 18', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'B', Q9:'C', Q10:'C', Q11:'B', Q12:'D' }, exp: ['Q10'] },
+        { id: 'demo_g5_2', group: 'Group 5', name: 'Fong Ka Hei', cls: '4A - 09', status: 'in_progress', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C' }, exp: [] },
+        // Group 6 (2/4)
+        { id: 'demo_g6_1', group: 'Group 6', name: 'Cheng Yan Ting', cls: '4A - 06', status: 'completed_bonus', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'C', Q5:'B', Q6:'C', Q7:'A', Q8:'C', Q9:'B', Q10:'C', Q11:'B', Q12:'D' }, exp: ['Q8', 'Q9'] },
+        { id: 'demo_g6_2', group: 'Group 6', name: 'Yeung Pak Hei', cls: '4A - 29', status: 'completed_core', picks: { Q1:'B', Q2:'D', Q3:'A', Q4:'A', Q5:'B', Q6:'C', Q7:'B', Q8:'B' }, exp: ['Q4', 'Q7'] }
+      ];
+
+      for (const spec of demoSpecs) {
+        const answers = {};
+        let coreScore = 0;
+        let bonusScore = 0;
+
+        QUESTIONS.forEach((q) => {
+          const picked = spec.picks[q.id];
+          if (!picked) return;
+          const isCorrect = picked === q.correct;
+          answers[q.id] = {
+            selected: picked,
+            correct: q.correct,
+            isCorrect,
+            viewedExplanation: spec.exp.includes(q.id)
+          };
+          if (isCorrect) {
+            if (q.tier === 'core') coreScore++;
+            else bonusScore++;
+          }
+        });
+
+        await saveSessionRecord({
+          id: spec.id,
+          studentName: spec.name,
+          studentClass: spec.cls,
+          groupName: spec.group,
+          status: spec.status,
+          currentQuestionIndex: Object.keys(answers).length,
+          answers,
+          coreScore,
+          bonusScore,
+          totalScore: coreScore + bonusScore,
+          explanationCount: spec.exp.length,
+          startedAt: Date.now() - 600000,
+          updatedAt: Date.now()
+        });
+      }
+
+      showToast('Loaded 17 demo students across Groups 1–6 (Group 1 full 4/4).', 'success');
+    });
+
+    // =========================================================================
+    // 9. INITIALIZE APPLICATION
+    // =========================================================================
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => initStorage());
+    } else {
+      initStorage();
+    }
+  </script>
+</body>
+</html>
